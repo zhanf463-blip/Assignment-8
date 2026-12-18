@@ -1,0 +1,2387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Creative Portfolio</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #10111a;
+      color: #f1f0f5;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 7%;
+      background: rgba(16,17,26,.94);
+      border-bottom: 1px solid #30313d;
+      backdrop-filter: blur(10px);
+    }
+    .logo { font-size: 14px; font-weight: 700; letter-spacing: 2px; }
+    nav { display: flex; gap: 24px; font-size: 13px; color: #c4c2d0; }
+    nav a:hover, .back-link:hover { color: #b9a5ff; }
+    .hero { padding: 105px 7% 85px; border-bottom: 1px solid #30313d; }
+    .eyebrow { color: #b9a5ff; font-size: 11px; letter-spacing: 2px; font-weight: 700; }
+    h1 { max-width: 800px; margin: 12px 0; font-size: clamp(42px, 8vw, 88px); line-height: 1.03; }
+    .hero p.intro { max-width: 590px; color: #b8b7c4; font-size: 16px; }
+    .section-wrap { padding: 70px 7%; }
+    .section-title { font-size: 30px; margin: 0 0 28px; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+    .project-card {
+      display: flex; flex-direction: column; min-height: 230px;
+      padding: 24px; border: 1px solid #353642; border-radius: 12px;
+      background: #191a26; transition: transform .2s, border-color .2s;
+    }
+    .project-card:hover { transform: translateY(-4px); border-color: #9d89e9; }
+    .number { color: #a995f3; font-size: 12px; letter-spacing: 2px; }
+    .project-card h3 { margin: 18px 0 8px; font-size: 20px; }
+    .project-card p { margin: 0 0 18px; color: #aaa9b7; font-size: 13px; }
+    .tag { margin-top: auto; color: #9e9bab; font-size: 10px; letter-spacing: 1.5px; }
+    .project-section { padding: 72px 7%; border-top: 1px solid #30313d; scroll-margin-top: 68px; }
+    .project-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .project-heading h2 { margin: 5px 0 0; font-size: clamp(26px, 4vw, 42px); }
+    .project-heading .eyebrow { margin: 0; }
+    .back-link { color: #b8b7c4; font-size: 12px; white-space: nowrap; }
+    .description { max-width: 720px; margin: 14px 0 28px; color: #b8b7c4; }
+    .sketch-container {
+      display: flex; justify-content: center; align-items: flex-start;
+      width: 100%; overflow: auto; padding: 18px;
+      border: 1px solid #353642; border-radius: 12px;
+      background: #0c0d14;
+    }
+    .sketch-container canvas { display: block; max-width: 100%; height: auto !important; }
+    .about { padding: 70px 7%; border-top: 1px solid #30313d; }
+    .about p { max-width: 700px; color: #b8b7c4; }
+    footer { padding: 28px 7%; color: #858492; font-size: 12px; border-top: 1px solid #30313d; }
+    @media (max-width: 800px) {
+      .project-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .topbar { padding: 16px 5%; }
+      nav { gap: 13px; }
+    }
+    @media (max-width: 540px) {
+      .project-grid { grid-template-columns: 1fr; }
+      .hero, .section-wrap, .project-section, .about { padding-left: 5%; padding-right: 5%; }
+      .topbar { align-items: flex-start; flex-direction: column; gap: 10px; }
+      nav { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#home">MY PORTFOLIO</a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <p class="eyebrow">Assignment 8: Critical Computation Lab Portfolio Website</p>
+      <h1>A collection of<br>my creative projects.</h1>
+      <p class="intro"> Some creative coding projects made with p5.js.</p>
+    </section>
+
+    <section class="section-wrap" id="projects">
+      <p class="eyebrow">SELECTED WORK</p>
+      <h2 class="section-title">Projects</h2>
+      <div class="project-grid">
+      <a class="project-card" href="#project1">
+        <span class="number">01</span>
+        <h3>Catch the Fish</h3>
+        <p>An interactive fishing game. Move the net with your mouse and catch the colorful fish to increase your score.</p>
+        <span class="tag">P5.JS PROJECT</span>
+      </a>
+      <a class="project-card" href="#project2">
+        <span class="number">02</span>
+        <h3>My Musical Universe</h3>
+        <p>A data portrait of 55 songs across seven days. Color represents music genre, shape represents mood, and position represents the time of day.</p>
+        <span class="tag">P5.JS PROJECT</span>
+      </a>
+      <a class="project-card" href="#project3">
+        <span class="number">03</span>
+        <h3>Exquisite Corpse</h3>
+        <p>A character illustration created with simple shapes and layered body parts, using a soft blue color palette.</p>
+        <span class="tag">P5.JS PROJECT</span>
+      </a>
+      <a class="project-card" href="#project4">
+        <span class="number">04</span>
+        <h3>Optical Illusion</h3>
+        <p>An animated optical illusion made with nested loops, changing colors, and repeated square outlines.</p>
+        <span class="tag">P5.JS PROJECT</span>
+      </a>
+      <a class="project-card" href="#project5">
+        <span class="number">05</span>
+        <h3>A Commute in Music</h3>
+        <p>An interactive journey from the subway to the street. Collect five music notes, then choose a playlist and see the scene change with your mood.</p>
+        <span class="tag">P5.JS PROJECT</span>
+      </a>
+      <a class="project-card" href="#project6">
+        <span class="number">06</span>
+        <h3>Experimental Clock</h3>
+        <p>A clock that turns time into rings: seconds add rings, minutes change the center color, and hours move the circle to a new position.</p>
+        <span class="tag">P5.JS PROJECT</span>
+      </a>
+      </div>
+    </section>
+
+    <section class="project-section" id="project1">
+      <div class="project-heading">
+        <div>
+          <p class="eyebrow">PROJECT 01 / P5.JS</p>
+          <h2>Catch the Fish</h2>
+        </div>
+        <a class="back-link" href="#home">Back to top ↑</a>
+      </div>
+      <p class="description">An interactive fishing game. Move the net with your mouse and catch the colorful fish to increase your score.</p>
+      <div class="sketch-container" id="sketch1"></div>
+    </section>
+    <section class="project-section" id="project2">
+      <div class="project-heading">
+        <div>
+          <p class="eyebrow">PROJECT 02 / P5.JS</p>
+          <h2>My Musical Universe</h2>
+        </div>
+        <a class="back-link" href="#home">Back to top ↑</a>
+      </div>
+      <p class="description">A data portrait of 55 songs across seven days. Color represents music genre, shape represents mood, and position represents the time of day.</p>
+      <div class="sketch-container" id="sketch2"></div>
+    </section>
+    <section class="project-section" id="project3">
+      <div class="project-heading">
+        <div>
+          <p class="eyebrow">PROJECT 03 / P5.JS</p>
+          <h2>Exquisite Corpse</h2>
+        </div>
+        <a class="back-link" href="#home">Back to top ↑</a>
+      </div>
+      <p class="description">A character illustration created with simple shapes and layered body parts, using a soft blue color palette.</p>
+      <div class="sketch-container" id="sketch3"></div>
+    </section>
+    <section class="project-section" id="project4">
+      <div class="project-heading">
+        <div>
+          <p class="eyebrow">PROJECT 04 / P5.JS</p>
+          <h2>Optical Illusion</h2>
+        </div>
+        <a class="back-link" href="#home">Back to top ↑</a>
+      </div>
+      <p class="description">An animated optical illusion made with nested loops, changing colors, and repeated square outlines.</p>
+      <div class="sketch-container" id="sketch4"></div>
+    </section>
+    <section class="project-section" id="project5">
+      <div class="project-heading">
+        <div>
+          <p class="eyebrow">PROJECT 05 / P5.JS</p>
+          <h2>A Commute in Music</h2>
+        </div>
+        <a class="back-link" href="#home">Back to top ↑</a>
+      </div>
+      <p class="description">An interactive journey from the subway to the street. Collect five music notes, then choose a playlist and see the scene change with your mood.</p>
+      <div class="sketch-container" id="sketch5"></div>
+    </section>
+    <section class="project-section" id="project6">
+      <div class="project-heading">
+        <div>
+          <p class="eyebrow">PROJECT 06 / P5.JS</p>
+          <h2>Experimental Clock</h2>
+        </div>
+        <a class="back-link" href="#home">Back to top ↑</a>
+      </div>
+      <p class="description">A clock that turns time into rings: seconds add rings, minutes change the center color, and hours move the circle to a new position.</p>
+      <div class="sketch-container" id="sketch6"></div>
+    </section>
+
+    <section class="about" id="about">
+      <p class="eyebrow">A LITTLE ABOUT ME<p>
+      <h2 class="section-title">About Me</h2>
+      <p>I’m Felicity Zhang, a second-year student at Parsons majoring in DT. This portfolio brings together my experiments with creative coding, interaction, data, and visual design that we have learned about in class. Each project explores a different way to use code as a creative tool.
+</p>
+    </section>
+  </main>
+
+  <footer>MY PORTFOLIO · CREATIVE CODING AND EXPERIMENTS</footer>
+
+  <script>
+new p5(function(p) {
+let fishes = [];
+let net;
+let points = 0;
+
+p.setup = function() {
+ p.createCanvas(600, 600).parent("sketch1");
+
+ // Create fish with varying speeds, colors, and sizes
+ fishes.push(new Fish(500, 120, 1.5, "royalblue", 1));
+ fishes.push(new Fish(600, 200, 2.5, "tomato", 0.8));
+ fishes.push(new Fish(450, 300, 1, "orange", 1.2));
+ fishes.push(new Fish(550, 400, 3, "purple", 0.9));
+ fishes.push(new Fish(650, 250, 1.8, "deeppink", 1.1));
+ fishes.push(new Fish(700, 350, 3.5, "gold", 0.8));
+
+ net = new Net();
+}
+
+p.draw = function() {
+ // p.background
+ p.background(100, 210, 235);
+
+ // Gradient
+ p.noStroke();
+ p.fill(40, 160, 210, 100);
+ p.rect(0, 100, 600, 400);
+
+ p.fill(20, 120, 170, 100);
+ p.rect(0, 400, 600, 200);
+
+ // sand
+ p.fill(238, 220, 160);
+ p.rect(0, 550, 600, 50);
+
+ // seaweed
+ drawSeaweed(60, 550);
+ drawSeaweed(120, 550);
+ drawSeaweed(500, 550);
+ drawSeaweed(550, 550);
+
+ // bubble
+ drawBubbles();
+
+ // fish
+ for (let fish of fishes) {
+ fish.body();
+ fish.move();
+ fish.checkCollision();
+ }
+
+ // net
+ net.body();
+
+ // Scoreboard
+ p.fill(0, 70, 100);
+ p.noStroke();
+ p.textSize(28);
+ p.text("Score: " + points, 20, 40);
+}
+
+// seaweed
+function drawSeaweed(x, y) {
+ p.stroke(20, 130, 80);
+ p.strokeWeight(5);
+ p.noFill();
+
+ // 1
+ p.line(x, y, x - 5, y - 15);
+ p.line(x - 5, y - 15, x - 15, y - 28);
+ p.line(x - 15, y - 28, x - 10, y - 42);
+ p.line(x - 10, y - 42, x + 5, y - 55);
+ p.line(x + 5, y - 55, x - 5, y - 65);
+
+ // 2
+ p.line(x + 5, y, x + 12, y - 15);
+ p.line(x + 12, y - 15, x + 8, y - 30);
+
+ p.noStroke();
+}
+
+// bubble
+function drawBubbles() {
+ p.noFill();
+ p.stroke(255, 255, 255, 180);
+ p.strokeWeight(2);
+
+ for (let i = 0; i < 8; i++) {
+ let x = (i * 83 + 30) % 600;
+ let y = (p.frameCount * (0.5 + i * 0.05)
+ + i * 90) % 520;
+
+ p.ellipse(x, 520 - y, 10, 10);
+ }
+
+ p.noStroke();
+}
+
+
+class Net {
+ body() {
+
+ p.noFill();
+ p.stroke(255);
+ p.strokeWeight(5);
+ p.ellipse(p.mouseX, p.mouseY, 85, 85);
+
+ p.stroke(255, 255, 255, 180);
+ p.strokeWeight(2);
+ p.ellipse(p.mouseX, p.mouseY, 65, 65);
+
+ p.line(
+ p.mouseX - 25, p.mouseY - 25,
+ p.mouseX + 25, p.mouseY + 25
+ );
+
+ p.line(
+ p.mouseX + 25, p.mouseY - 25,
+ p.mouseX - 25, p.mouseY + 25
+ );
+
+ p.noStroke();
+ }
+}
+
+class Fish {
+ constructor(x, y, r, c, size) {
+ this.x = x;
+ this.y = y;
+ this.r = r;
+ this.c = c;
+ this.size = size;
+ }
+
+ body() {
+ p.push();
+ p.translate(this.x, this.y);
+ p.scale(this.size);
+
+
+ p.fill(this.c);
+ p.noStroke();
+ p.ellipse(0, 0, 70, 45);
+
+ p.triangle(25, 0, 55, -20, 55, 20);
+
+ p.fill(255, 255, 255, 100);
+ p.triangle(-5, 0, 10, -20, 20, 0);
+
+ p.fill(255);
+ p.ellipse(-20, -5, 12, 12);
+
+ p.fill(0);
+ p.ellipse(-22, -5, 5, 5);
+
+ p.pop();
+ }
+
+ move() {
+
+ this.x -= this.r;
+
+ if (this.x < -70) {
+ this.x = 650 + p.random(100);
+ this.y = p.random(80, 510);
+ }
+ }
+
+ remove() {
+    
+ this.x = 650 + p.random(100);
+ this.y = p.random(80, 510);
+ }
+
+ checkCollision() {
+ let d = p.dist(p.mouseX, p.mouseY, this.x, this.y);
+    
+ if (d < 45 * this.size) {
+ this.remove();
+ points++;
+ }
+ }
+}
+});
+
+new p5(function(p) {
+let songIds = [
+
+  1,12,13,14,2,15,18,16,17,3,21,19,22,4,20,
+
+  5,24,26,25,27,23,6,28,31,30,32,29,33,36,38,
+
+  35,37,34,7,8,9,40,43,46,49,52,54,10,11,39,
+
+  42,45,47,50,53,41,44,48,51,55
+
+];
+
+
+
+let days = [
+
+  1,1,1,1,1,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,
+
+  4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,
+
+  6,6,6,6,6,6,6,7,7,7,7,7,7,7,7,7,7
+
+];
+
+
+
+let genres = [
+
+  "C-Pop","C-Pop","Other","Electronic","Instrumental",
+
+  "C-Pop","Electronic","Other","C-Pop","C-Pop",
+
+  "Instrumental","C-Pop","C-Pop","C-Pop","Other",
+
+  "C-Pop","Electronic","C-Pop","Other","Instrumental",
+
+  "C-Pop","C-Pop","C-Pop","C-Pop","Electronic","Other",
+
+  "Other","Instrumental","C-Pop","C-Pop","Other",
+
+  "Electronic","C-Pop","Other","C-Pop","C-Pop","C-Pop",
+
+  "Other","C-Pop","Electronic","C-Pop","Other","Other",
+
+  "Instrumental","Other","C-Pop","Electronic","Other",
+
+  "C-Pop","Instrumental","Instrumental","C-Pop","C-Pop",
+
+  "Other","C-Pop"
+
+];
+
+
+
+let moods = [
+
+  "Happy","Calm","Happy","Sad","Calm",
+
+  "Happy","Happy","Calm","Sad","Calm","Calm","Calm",
+
+  "Happy","Sad","Sad","Calm","Calm","Calm","Happy",
+
+  "Happy","Sad","Calm","Happy","Calm","Calm","Happy",
+
+  "Sad","Calm","Calm","Happy","Happy","Happy","Sad",
+
+  "Calm","Happy","Calm","Happy","Happy","Happy","Happy",
+
+  "Happy","Happy","Happy","Calm","Calm","Calm","Calm",
+
+  "Calm","Calm","Calm","Sad","Sad","Sad","Sad","Calm"
+
+];
+
+
+
+let times = [
+
+  "Morning","Morning","Afternoon","Late night","Morning",
+
+  "Morning","Morning","Afternoon","Late night","Morning",
+
+  "Morning","Afternoon","Afternoon","Late night","Late night",
+
+  "Morning","Morning","Morning","Afternoon","Afternoon",
+
+  "Late night","Afternoon","Morning","Morning","Afternoon",
+
+  "Afternoon","Late night","Morning","Morning","Morning",
+
+  "Afternoon","Afternoon","Late night","Morning","Morning",
+
+  "Morning","Morning","Morning","Morning","Morning","Morning",
+
+  "Morning","Afternoon","Afternoon","Afternoon","Afternoon",
+
+  "Afternoon","Afternoon","Afternoon","Afternoon","Late night",
+
+  "Late night","Late night","Late night","Late night"
+
+];
+
+
+
+p.setup = function() {
+
+  p.createCanvas(800, 800).parent("sketch2");
+
+  p.textFont("Georgia");
+
+  p.noStroke();
+
+}
+
+
+
+p.draw = function() {
+
+  p.background(16, 19, 41);
+
+
+
+  // Background
+
+  p.randomSeed(10);
+
+  for (let i = 0; i < 100; i++) {
+
+    p.fill(180, 185, 255, 100);
+
+    p.circle(p.random(p.width), p.random(p.height), p.random(1, 3));
+
+  }
+
+
+
+  // Title
+
+  p.fill(220, 210, 255);
+
+  p.textAlign(p.CENTER);
+
+  p.textSize(28);
+
+  p.text("MY MUSICAL UNIVERSE", p.width / 2, 55);
+
+
+
+  p.fill(160, 165, 210);
+
+  p.textSize(13);
+
+  p.text("55 SONGS  /  7 DAYS", p.width / 2, 82);
+
+
+
+  // Time-period label
+
+  p.textAlign(p.LEFT);
+
+  p.textSize(12);
+
+  p.fill(180, 185, 220);
+
+  p.text("MORNING", 22, 242);
+
+  p.text("AFTERNOON", 22, 382);
+
+  p.text("LATE NIGHT", 22, 522);
+
+
+
+  // Dividers and labels for each day
+
+  for (let d = 1; d <= 7; d++) {
+
+    let x = 85 + (d - 1) * 105;
+
+
+
+    p.stroke(110, 115, 170, 45);
+
+    p.line(x, 160, x, 590);
+
+    p.noStroke();
+
+
+
+    p.fill(200, 195, 240);
+
+    p.textAlign(p.CENTER);
+
+    p.textSize(14);
+
+    p.text("DAY " + d, x, 145);
+
+  }
+
+
+
+  // Plot stars based on 55 data points
+
+  for (let i = 0; i < songIds.length; i++) {
+
+    let x = 85 + (days[i] - 1) * 105;
+
+
+
+    // Offset the positions of stars on the same day to reduce overlap
+
+    let offsetX = ((songIds[i] * 37) % 51) - 25;
+
+    let offsetY = ((songIds[i] * 23) % 61) - 30;
+
+
+
+    x += offsetX;
+
+
+
+    let y;
+
+
+
+    if (times[i] == "Morning") {
+
+      y = 260 + offsetY;
+
+    } else if (times[i] == "Afternoon") {
+
+      y = 400 + offsetY;
+
+    } else {
+
+      y = 540 + offsetY;
+
+    }
+
+
+
+    // Music genre determines p.color
+
+    let r, g, b;
+
+
+
+    if (genres[i] == "C-Pop") {
+
+      r = 166; g = 185; b = 255;
+
+    } else if (genres[i] == "Other") {
+
+      r = 213; g = 183; b = 255;
+
+    } else if (genres[i] == "Electronic") {
+
+      r = 240; g = 168; b = 240;
+
+    } else {
+
+      r = 155; g = 200; b = 255;
+
+    }
+
+
+
+    // Animation of stars gently twinkling
+
+    let pulse = 0.85 + 0.15 *
+
+      p.sin(p.millis() / 500 + songIds[i]);
+
+
+
+    let size = 10 * pulse;
+
+
+
+    // Halo
+
+    p.fill(r, g, b, 35);
+
+    p.circle(x, y, size * 3);
+
+
+
+    p.fill(r, g, b, 100);
+
+    p.circle(x, y, size * 1.8);
+
+
+
+    p.fill(r, g, b);
+
+
+
+    // Emotion determines shape
+
+    if (moods[i] == "Calm") {
+
+      p.circle(x, y, size);
+
+    } else if (moods[i] == "Happy") {
+
+      drawStar(x, y, size * 0.35, size * 0.85);
+
+    } else {
+
+      drawDiamond(x, y, size);
+
+    }
+
+  }
+
+
+
+  // Bottom legend
+
+  drawLegend();
+
+}
+
+
+
+// Draw a star: represents "Happy"
+
+function drawStar(x, y, innerR, outerR) {
+
+  p.beginShape();
+
+  for (let i = 0; i < 8; i++) {
+
+    let angle = -p.PI / 2 + i * p.PI / 4;
+
+    let radius = (i % 2 == 0) ? outerR : innerR;
+
+    p.vertex(
+
+      x + p.cos(angle) * radius,
+
+      y + p.sin(angle) * radius
+
+    );
+
+  }
+
+  p.endShape(p.CLOSE);
+
+}
+
+
+
+// Draw a diamond shape: represents Sad
+
+function drawDiamond(x, y, size) {
+
+  p.beginShape();
+
+  p.vertex(x, y - size);
+
+  p.vertex(x + size * 0.7, y);
+
+  p.vertex(x, y + size);
+
+  p.vertex(x - size * 0.7, y);
+
+  p.endShape(p.CLOSE);
+
+}
+
+
+
+// legend
+
+function drawLegend() {
+
+  p.textAlign(p.LEFT);
+
+  p.textSize(12);
+
+
+
+  p.fill(166, 185, 255);
+
+  p.circle(35, 640, 10);
+
+  p.fill(220, 220, 245);
+
+  p.text("C-Pop", 48, 644);
+
+
+
+  p.fill(213, 183, 255);
+
+  p.circle(145, 640, 10);
+
+  p.fill(220, 220, 245);
+
+  p.text("Other", 158, 644);
+
+
+
+  p.fill(240, 168, 240);
+
+  p.circle(250, 640, 10);
+
+  p.fill(220, 220, 245);
+
+  p.text("Electronic", 263, 644);
+
+
+
+  p.fill(155, 200, 255);
+
+  p.circle(380, 640, 10);
+
+  p.fill(220, 220, 245);
+
+  p.text("Instrumental", 393, 644);
+
+
+
+  p.fill(200, 195, 240);
+
+  p.textSize(11);
+
+  p.text("SHAPE = MOOD", 35, 690);
+
+
+
+  p.fill(180, 190, 255);
+
+  p.circle(160, 686, 8);
+
+  p.fill(220, 220, 245);
+
+  p.text("Calm", 174, 690);
+
+
+
+  p.fill(180, 190, 255);
+
+  drawStar(245, 686, 3, 7);
+
+  p.fill(220, 220, 245);
+
+  p.text("Happy", 257, 690);
+
+
+
+  p.fill(180, 190, 255);
+
+  drawDiamond(335, 686, 6);
+
+  p.fill(220, 220, 245);
+
+  p.text("Sad", 347, 690);
+
+
+
+  p.fill(140, 145, 195);
+
+  p.textAlign(p.CENTER);
+
+  p.textSize(11);
+
+  p.text("MY WEEK IN MUSIC", p.width / 2, 755);
+
+}
+});
+
+new p5(function(p) {
+p.setup = function() {
+
+  p.createCanvas(600, 500).parent("sketch3");
+
+
+
+    p.background(255);
+
+   p.noStroke();
+
+
+
+  // Colors
+
+  let blue = p.color(165, 190, 230);
+
+  let darkBlue = p.color(65, 90, 135);
+
+  let lightBlue = p.color(215, 225, 250);
+
+  let skin = p.color(250, 244, 235);
+
+
+
+  // Tail 
+
+  drawTail(180, 335, blue);
+
+
+
+  // Hair on the sides
+
+  p.fill(blue);
+
+  p.ellipse(220, 125, 65, 95);
+
+  p.ellipse(380, 120, 65, 95);
+
+
+
+  // Face
+
+  p.fill(skin);
+
+  p.ellipse(300, 145, 105, 145);
+
+
+
+  // Hair on top
+
+  p.fill(blue);
+
+  p.ellipse(270, 80, 85, 70);
+
+  p.ellipse(315, 75, 95, 75);
+
+  p.ellipse(350, 88, 75, 65);
+
+
+
+  // Eyes
+
+  p.fill(darkBlue);
+
+  p.ellipse(280, 140, 9, 11);
+
+  p.ellipse(320, 138, 9, 11);
+
+
+
+  // Mouth
+
+  p.triangle(292, 178, 308, 178, 300, 190);
+
+
+
+    // fin
+
+  p.fill(215, 225, 250);
+
+  p.quad(270, 210, 285, 225, 250, 350, 220, 345);
+
+
+
+  // Body parts
+
+  p.fill(skin);
+
+  p.quad(270, 205, 330, 205, 365, 415, 245, 415);
+
+
+
+  p.fill(blue);
+
+  p.quad(265, 210, 285, 210, 270, 390, 235, 390);
+
+  p.quad(315, 210, 335, 210, 375, 390, 340, 390);
+
+
+
+
+
+  // Collar
+
+  drawCollar(300, 210, lightBlue);
+
+
+
+  p.fill(darkBlue);
+
+  p.ellipse(268, 215, 7, 7);
+
+  p.ellipse(280, 212, 7, 7);
+
+  p.ellipse(320, 212, 7, 7);
+
+  p.ellipse(332, 215, 7, 7);
+
+  p.ellipse(300, 230, 8, 8);
+
+
+
+  // Legs
+
+  p.fill(skin);
+
+  p.quad(260, 390, 300, 390, 295, 455, 250, 450);
+
+  p.quad(305, 390, 340, 390, 350, 450, 305, 455);
+
+
+
+}
+
+
+
+
+
+function drawTail(x, y, c) {
+
+  p.fill(165, 190, 230);
+
+  p.beginShape();
+
+  p.vertex(x + 80, y + 60);
+
+  p.vertex(x + 10, y + 5);
+
+  p.vertex(x + 35, y + 75);
+
+  p.vertex(x - 65, y + 40);
+
+  p.vertex(x - 15, y + 100);
+
+  p.vertex(x + 70, y + 105);
+
+  p.vertex(x + 120, y + 80);
+
+  p.endShape(p.CLOSE);
+
+}
+
+
+
+function drawCollar(x, y, c) {
+
+  p.fill(c);
+
+  p.ellipse(x, y, 95, 40);
+
+  p.triangle(x - 25, y + 5, x, y + 35, x + 25, y + 5);
+
+
+
+  p.fill(165, 190, 230);
+
+  p.ellipse(x - 30, y + 8, 13, 15);
+
+  p.ellipse(x + 30, y + 8, 13, 15);
+
+}
+});
+
+new p5(function(p) {
+p.setup = function() {
+
+  p.createCanvas(400, 400).parent("sketch4");
+
+  p.noStroke();
+
+}
+
+
+
+p.draw = function() {
+
+  p.background(20, 45, 85);
+
+
+
+  // Nested For Loops
+
+  for (let i = 0; i < 9; i++) {
+
+    for (let j = 0; j < 4; j++) {
+
+
+
+      let size = 360 - i * 38;
+
+      let x = 200 - size / 2;
+
+      let y = 200 - size / 2;
+
+
+
+      // IF / ELSE animation
+
+      if ((p.frameCount + i * 10) % 60 < 30) {
+
+        p.fill(100, 170, 230);
+
+      } else {
+
+        p.fill(190, 220, 250);
+
+      }
+
+
+
+      // Draw four sides of each square
+
+      if (j == 0) {
+
+        p.rect(x, y, size, 5);
+
+      } else if (j == 1) {
+
+        p.rect(x, y + size - 5, size, 5);
+
+      } else if (j == 2) {
+
+        p.rect(x, y, 5, size);
+
+      } else {
+
+        p.rect(x + size - 5, y, 5, size);
+
+      }
+
+    }
+
+  }
+
+}
+});
+
+new p5(function(p) {
+let scene = 1;
+
+
+
+let player;
+
+let notes = [];
+
+let collectedNotes = 0;
+
+
+
+let selectedPlaylist = "";
+
+
+
+let buildingHeights = [];
+
+let buildingColors = [];
+
+
+
+p.setup = function() {
+
+    p.createCanvas(600, 400).parent("sketch5");
+
+
+
+    player = new Character(300, 330);
+
+
+
+    // Create p.random buildings
+
+for (let i = 0; i < 4; i++) {
+
+
+
+  buildingHeights.push(p.random(75, 120));
+
+
+
+  buildingColors.push(p.color(
+
+    p.random(90, 150),
+
+    p.random(100, 145),
+
+    p.random(130, 180)
+
+  ));
+
+}
+
+  // Create 5 music notes
+
+    notes.push(new MusicNote(100, 100));
+
+    notes.push(new MusicNote(230, 180));
+
+    notes.push(new MusicNote(400, 100));
+
+    notes.push(new MusicNote(500, 250));
+
+    notes.push(new MusicNote(300, 300));
+
+}
+
+
+
+p.draw = function() {
+
+
+
+    // Change scenes
+
+    switch (scene) {
+
+
+
+    case 1:
+
+      drawSubway();
+
+      break;
+
+
+
+    case 2:
+
+      drawStreet();
+
+      break;
+
+
+
+    case 3:
+
+      drawPlaylist();
+
+      break;
+
+  }
+
+}
+
+
+
+// Character 
+
+class Character {
+
+
+
+  constructor(x, y) {
+
+    this.x = x;
+
+    this.y = y;
+
+    this.speed = 3;
+
+  }
+
+
+
+  move() {
+
+
+
+    if (p.keyIsDown(p.LEFT_ARROW)) {
+
+      this.x -= this.speed;
+
+    }
+
+
+
+    if (p.keyIsDown(p.RIGHT_ARROW)) {
+
+      this.x += this.speed;
+
+    }
+
+
+
+    if (p.keyIsDown(p.UP_ARROW)) {
+
+      this.y -= this.speed;
+
+    }
+
+
+
+    if (p.keyIsDown(p.DOWN_ARROW)) {
+
+      this.y += this.speed;
+
+    }
+
+
+
+    // Keep player inside the canvas
+
+    this.x = p.constrain(this.x, 20, 580);
+
+    this.y = p.constrain(this.y, 20, 380);
+
+  }
+
+
+
+
+
+display() {
+
+
+
+  // Backpack
+
+  p.fill(100, 65, 130);
+
+  p.rect(this.x - 13, this.y + 2, 26, 20);
+
+  p.fill(150, 110, 170);
+
+  p.rect(this.x - 9, this.y + 5, 18, 10);
+
+
+
+  // Body
+
+  p.fill(90, 130, 200);
+
+  p.rect(this.x - 10, this.y - 5, 20, 22);
+
+
+
+  // Arms
+
+  p.fill(255, 205, 165);
+
+  p.rect(this.x - 15, this.y - 2, 5, 13);
+
+  p.rect(this.x + 10, this.y - 2, 5, 13);
+
+
+
+  // Head
+
+  p.fill(255, 210, 175);
+
+  p.rect(this.x - 9, this.y - 18, 18, 15);
+
+
+
+  // Hair
+
+  p.fill(65, 45, 55);
+
+  p.rect(this.x - 10, this.y - 21, 20, 6);
+
+  p.rect(this.x - 10, this.y - 16, 4, 12);
+
+  p.rect(this.x + 6, this.y - 16, 4, 12);
+
+
+
+  // Headphones
+
+  p.noFill();
+
+  p.stroke(40, 35, 55);
+
+  p.strokeWeight(3);
+
+  p.arc(this.x, this.y - 15, 24, 23, p.PI, p.TWO_PI);
+
+
+
+  p.noStroke();
+
+  p.fill(160, 110, 210);
+
+  p.rect(this.x - 13, this.y - 17, 5, 9);
+
+  p.rect(this.x + 8, this.y - 17, 5, 9);
+
+
+
+  // Shoes
+
+  p.fill(55, 55, 75);
+
+  p.rect(this.x - 9, this.y + 17, 7, 6);
+
+  p.rect(this.x + 2, this.y + 17, 7, 6);
+
+ }
+
+}
+
+
+
+// Music Note
+
+class MusicNote {
+
+
+
+  constructor(x, y) {
+
+    this.x = x;
+
+    this.y = y;
+
+    this.collected = false;
+
+  }
+
+
+
+  display() {
+
+
+
+  if (this.collected == false) {
+
+
+
+    // Purple music note
+
+    p.noStroke();
+
+    p.fill(175, 120, 220);
+
+
+
+    // Note stem
+
+    p.rect(this.x + 5, this.y - 18, 5, 25);
+
+
+
+    // Note head
+
+    p.rect(this.x - 5, this.y + 3, 13, 8);
+
+  }
+
+}
+
+
+
+  checkCollision() {
+
+
+
+    let d = p.dist(player.x, player.y, this.x, this.y);
+
+
+
+    if (this.collected == false && d < 25) {
+
+      this.collected = true;
+
+      collectedNotes++;
+
+    }
+
+  }
+
+}
+
+
+
+
+
+// Scene 1: Subway (Gray tones)
+
+function drawSubway() {
+
+
+
+  p.background(145, 155, 175);
+
+
+
+  // Floor
+
+  p.fill(175, 185, 200);
+
+  p.rect(0, 0, 600, 400);
+
+
+
+  // Floor tiles
+
+  p.stroke(155, 165, 180);
+
+  p.strokeWeight(1);
+
+
+
+  for (let i = 0; i < 10; i++) {
+
+    p.line(i * 60, 0, i * 60, 400);
+
+  }
+
+
+
+  for (let i = 0; i < 7; i++) {
+
+    p.line(0, i * 60, 600, i * 60);
+
+  }
+
+
+
+  p.noStroke();
+
+
+
+  // Seats
+
+  p.fill(75, 90, 120);
+
+  p.rect(20, 125, 90, 175);
+
+  p.rect(490, 125, 90, 175);
+
+
+
+  // Seat details
+
+  p.fill(110, 125, 155);
+
+
+
+  for (let i = 0; i < 3; i++) {
+
+    p.rect(28, 140 + i * 50, 74, 35);
+
+    p.rect(498, 140 + i * 50, 74, 35);
+
+  }
+
+
+
+  // Windows 
+
+  p.fill(70, 90, 125);
+
+  p.rect(120, 10, 110, 65);
+
+  p.rect(370, 10, 110, 65);
+
+
+
+  p.fill(160, 185, 205);
+
+  p.rect(128, 18, 94, 49);
+
+  p.rect(378, 18, 94, 49);
+
+
+
+  // Window reflections
+
+  p.fill(210, 220, 230, 130);
+
+  p.rect(145, 20, 10, 45);
+
+  p.rect(395, 20, 10, 45);
+
+
+
+  // Doors
+
+  p.fill(85, 100, 130);
+
+  p.rect(240, 0, 120, 100);
+
+
+
+  p.fill(180, 195, 210);
+
+  p.rect(250, 8, 48, 85);
+
+  p.rect(302, 8, 48, 85);
+
+
+
+  // Exit sign
+
+  p.fill(70, 150, 110);
+
+  p.rect(250, 105, 100, 30);
+
+
+
+  p.fill(255);
+
+  p.textSize(16);
+
+  p.textAlign(p.CENTER);
+
+  p.text("EXIT", 300, 125);
+
+
+
+  // Scene p.text
+
+  p.fill(50);
+
+  p.textSize(18);
+
+  p.text("Another day, another commute.", 300, 375);
+
+
+
+  // Player
+
+  player.move();
+
+  player.display();
+
+
+
+  // Check if player reaches the exit
+
+  if (player.x > 250 && player.x < 350 &&
+
+      player.y < 105) {
+
+
+
+    scene = 2;
+
+
+
+    player.x = 300;
+
+    player.y = 350;
+
+  }
+
+}
+
+
+
+// Scene 2: Street
+
+function drawStreet() {
+
+
+
+  // Soft blue-gray p.background
+
+  p.background(175, 185, 195);
+
+
+
+  // Sidewalk
+
+  p.fill(205, 200, 190);
+
+  p.rect(0, 0, 600, 400);
+
+
+
+  // Road
+
+  p.fill(105, 115, 130);
+
+  p.rect(0, 135, 600, 135);
+
+
+
+  // Road lines
+
+  p.stroke(235, 220, 170);
+
+  p.strokeWeight(3);
+
+
+
+  for (let i = 0; i < 6; i++) {
+
+    p.line(i * 110, 202, i * 110 + 50, 202);
+
+  }
+
+
+
+  p.noStroke();
+
+
+
+  // Buildings
+
+for (let i = 0; i < 4; i++) {
+
+
+
+  let h = buildingHeights[i];
+
+
+
+  p.fill(buildingColors[i]);
+
+  p.rect(i * 150 + 8, 115 - h, 125, h);
+
+
+
+  // Building roofs
+
+  p.fill(90, 105, 135);
+
+  p.rect(i * 150 + 8, 115 - h, 125, 12);
+
+
+
+  // Windows
+
+  p.fill(205, 215, 220);
+
+
+
+  for (let j = 0; j < 2; j++) {
+
+
+
+    p.rect(i * 150 + 25 + j * 55, 135 - h, 28, 25);
+
+    p.rect(i * 150 + 25 + j * 55, 170 - h, 28, 25);
+
+  }
+
+}
+
+
+
+  // Trees
+
+  for (let i = 0; i < 5; i++) {
+
+
+
+    p.fill(90, 135, 110);
+
+    p.rect(i * 120 + 32, 300, 36, 36);
+
+
+
+    p.fill(65, 110, 90);
+
+    p.rect(i * 120 + 40, 308, 20, 20);
+
+
+
+    p.fill(100, 75, 60);
+
+    p.rect(i * 120 + 46, 335, 8, 25);
+
+  }
+
+
+
+  // Music note instructions
+
+ p.fill(65, 65, 95);
+
+  p.textSize(18);
+
+  p.textAlign(p.CENTER);
+
+  p.text("Collect 5 music notes!", 300, 30);
+
+
+
+  p.textSize(16);
+
+  p.text("Notes: " + collectedNotes + " / 5", 300, 55);
+
+
+
+  // Music notes
+
+  for (let note of notes) {
+
+    note.display();
+
+    note.checkCollision();
+
+  }
+
+
+
+  // Player
+
+  player.move();
+
+  player.display();
+
+
+
+  // Change to the final scene
+
+  if (collectedNotes >= 5) {
+
+    scene = 3;
+
+  }
+
+}
+
+
+
+// Scene 3: My Playlist
+
+function drawPlaylist() {
+
+
+
+ // Different p.background for each playlist
+
+if (selectedPlaylist == "Daydream") {
+
+  p.background(235, 195, 135);
+
+  drawDaydream();
+
+}
+
+else if (selectedPlaylist == "Melancholic") {
+
+  p.background(105, 140, 175);
+
+  drawMelancholic();
+
+}
+
+else if (selectedPlaylist == "2AM") {
+
+  p.background(55, 60, 105);
+
+  draw2AM();
+
+}
+
+else {
+
+  p.background(90, 85, 140);
+
+}
+
+
+
+
+
+  // Title
+
+  p.fill(255);
+
+  p.textAlign(p.CENTER);
+
+  p.textSize(30);
+
+  p.text("My Playlist", 300, 75);
+
+
+
+  p.textSize(17);
+
+  p.text("Every day has its own soundtrack.", 300, 115);
+
+
+
+  p.textSize(16);
+
+  p.text("Choose your mood:", 300, 170);
+
+
+
+  // Playlist buttons
+
+  drawPlaylistButton(100, 205, 110, 55, "Daydream");
+
+  drawPlaylistButton(245, 205, 110, 55, "Melancholic");
+
+  drawPlaylistButton(390, 205, 110, 55, "2AM");
+
+
+
+  // Selected playlist
+
+  p.fill(255);
+
+  p.textSize(18);
+
+
+
+  if (selectedPlaylist != "") {
+
+    p.text("Now playing: " + selectedPlaylist, 300, 305);
+
+  }
+
+
+
+  // Replay button
+
+  p.fill(240, 190, 120);
+
+  p.rect(220, 335, 160, 45, 8);
+
+
+
+  p.fill(50);
+
+  p.textSize(18);
+
+  p.text("Replay", 300, 364);
+
+}
+
+
+
+// Draw Playlist Buttons
+
+function drawPlaylistButton(x, y, w, h, label) {
+
+
+
+  // Button colors
+
+  if (selectedPlaylist == label) {
+
+    p.fill(255, 220, 150);
+
+  } else {
+
+    p.fill(230, 220, 245);
+
+  }
+
+
+
+  // Button shape
+
+  p.stroke(255);
+
+  p.strokeWeight(2);
+
+  p.rect(x, y, w, h, 10);
+
+
+
+  // Button p.text
+
+  p.noStroke();
+
+  p.fill(60, 55, 85);
+
+  p.textSize(18);
+
+  p.textAlign(p.CENTER, p.CENTER);
+
+  p.text(label, x + w / 2, y + h / 2);
+
+}
+
+
+
+// Daydream animation
+
+function drawDaydream() {
+
+
+
+  // Moving clouds
+
+  for (let i = 0; i < 3; i++) {
+
+
+
+    let x = (p.frameCount * 0.5 + i * 220) % 750;
+
+    let y = 110 + i * 65;
+
+
+
+    p.fill(255, 240, 220);
+
+
+
+    p.ellipse(x, y, 55, 30);
+
+    p.ellipse(x + 20, y - 10, 45, 35);
+
+    p.ellipse(x + 40, y, 55, 30);
+
+  }
+
+}
+
+
+
+// Melancholic animation
+
+function drawMelancholic() {
+
+
+
+  p.stroke(210, 225, 245, 180);
+
+  p.strokeWeight(2);
+
+
+
+  for (let i = 0; i < 25; i++) {
+
+
+
+    let x = i * 27;
+
+    let y = (p.frameCount * 3 + i * 40) % 450;
+
+
+
+    p.line(x, y, x - 8, y + 15);
+
+  }
+
+
+
+  p.noStroke();
+
+}
+
+
+
+// 2AM animation
+
+function draw2AM() {
+
+
+
+  // Moving moon
+
+  let moonY = 90 + p.sin(p.frameCount * 0.03) * 5;
+
+
+
+  p.fill(245, 230, 170);
+
+  p.ellipse(500, moonY, 65, 65);
+
+
+
+  p.fill(55, 60, 105);
+
+  p.ellipse(520, moonY - 15, 60, 60);
+
+
+
+  // Twinkling stars
+
+  for (let i = 0; i < 25; i++) {
+
+
+
+    let x = (i * 83) % 600;
+
+    let y = (i * 47) % 400;
+
+
+
+    let starSize = 3 + p.sin(p.frameCount * 0.08 + i) * 2;
+
+
+
+    p.fill(255);
+
+    p.ellipse(x, y, starSize, starSize);
+
+  }
+
+
+
+  p.noStroke();
+
+}
+
+
+
+// Mouse Interaction
+
+p.mousePressed = function() {
+
+
+
+  if (scene == 3) {
+
+
+
+    // Daydream
+
+    if (p.mouseX > 100 && p.mouseX < 210 &&
+
+        p.mouseY > 205 && p.mouseY < 260) {
+
+
+
+      selectedPlaylist = "Daydream";
+
+      p.background(240, 200, 130);
+
+    }
+
+
+
+    // Melancholic
+
+    if (p.mouseX > 245 && p.mouseX < 355 &&
+
+        p.mouseY > 205 && p.mouseY < 260) {
+
+
+
+      selectedPlaylist = "Melancholic";
+
+      p.background(110, 145, 180);
+
+    }
+
+
+
+    // 2AM
+
+    if (p.mouseX > 390 && p.mouseX < 500 &&
+
+        p.mouseY > 205 && p.mouseY < 260) {
+
+
+
+      selectedPlaylist = "2AM";
+
+      p.background(65, 70, 120);
+
+    }
+
+
+
+    // Replay
+
+    if (p.mouseX > 220 && p.mouseX < 380 &&
+
+        p.mouseY > 335 && p.mouseY < 380) {
+
+
+
+      scene = 1;
+
+
+
+      player.x = 300;
+
+      player.y = 330;
+
+
+
+      collectedNotes = 0;
+
+      selectedPlaylist = "";
+
+
+
+      // Reset all music notes
+
+      for (let note of notes) {
+
+        note.collected = false;
+
+      }
+
+    }
+
+  }
+
+}
+
+
+
+// Keeps arrow key inside the page
+
+p.keyPressed = function() {
+
+  return false;
+
+}
+});
+
+new p5(function(p) {
+let lastSecond = -1;
+
+let lastMinute = -1;
+
+let lastHour = -1;
+
+
+
+let ringCount = 0;
+
+
+
+let centerColor;
+
+let circleX = 200;
+
+let circleY = 200;
+
+
+
+let newSecond = false;
+
+
+
+p.setup = function() {
+
+  p.createCanvas(400, 400).parent("sketch6");
+
+
+
+  centerColor = p.color(255, 200, 100);
+
+}
+
+
+
+p.draw = function() {
+
+  p.background(30);
+
+
+
+  // get current time
+
+  let currentSecond = p.second();
+
+  let currentMinute = p.minute();
+
+  let currentHour = p.hour();
+
+
+
+  // check if a new p.second has started
+
+  if (currentSecond != lastSecond) {
+
+    ringCount = currentSecond;
+
+    lastSecond = currentSecond;
+
+
+
+    newSecond = true;
+
+  } else {
+
+    newSecond = false;
+
+  }
+
+
+
+  // change the center p.color every p.minute
+
+  if (currentMinute != lastMinute) {
+
+    let colorValue = p.map(currentMinute, 0, 59, 0, 255);
+
+    centerColor = p.color(colorValue, 150, 200);
+
+
+
+    lastMinute = currentMinute;
+
+  }
+
+
+
+  // change the position every p.hour
+
+  if (currentHour != lastHour) {
+
+    if (currentHour % 4 == 0) {
+
+      circleX = 100;
+
+      circleY = 100;
+
+    } else if (currentHour % 4 == 1) {
+
+      circleX = 300;
+
+      circleY = 100;
+
+    } else if (currentHour % 4 == 2) {
+
+      circleX = 300;
+
+      circleY = 300;
+
+    } else {
+
+      circleX = 100;
+
+      circleY = 300;
+
+    }
+
+
+
+    lastHour = currentHour;
+
+  }
+
+
+
+  // draw the rings
+
+  p.noFill();
+
+
+
+  for (let i = 1; i <= ringCount; i++) {
+
+
+
+    let ringColor = p.map(i, 1, 60, 0, 255);
+
+
+
+    p.stroke(ringColor, 180, 255);
+
+    p.strokeWeight(2);
+
+
+
+    p.circle(circleX, circleY, 50 + i * 5);
+
+  }
+
+
+
+  // draw the center p.circle
+
+  p.noStroke();
+
+  p.fill(centerColor);
+
+  p.circle(circleX, circleY, 50);
+
+
+
+  // show the time
+
+  p.fill(255);
+
+  p.textAlign(p.CENTER);
+
+  p.textSize(14);
+
+
+
+  p.text(
+
+    "Hour: " + currentHour +
+
+    "  Minute: " + currentMinute +
+
+    "  Second: " + currentSecond,
+
+    200,
+
+    380
+
+  );
+
+}
+});
+
+  </script>
+</body>
+</html>
